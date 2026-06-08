@@ -6,6 +6,8 @@ import com.voidkin.voidmod.item.custom.HammerItem;
 import com.voidkin.voidmod.item.custom.PaxelItem;
 import com.voidkin.voidmod.item.custom.projectiles.AresArrowItem;
 import com.voidkin.voidmod.item.custom.projectiles.Cactus_Spine_Item;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
@@ -60,14 +62,14 @@ public class ModItems {
 
 
     public static final DeferredItem<Item> CACTUS_SPINE = ITEMS.registerItem("cactus_spine",
-            Cactus_Spine_Item::new);
+            //properties -> new Cactus_Spine_Item(properties.stacksTo(64)));
+            Cactus_Spine_Item::new,properties -> properties);
 
     public static final DeferredItem<Item> ARES_BOW = ITEMS.registerItem("ares_bow",
             properties -> new AresBowItem(properties.stacksTo(1)));
 
     public static final DeferredItem<Item> ARES_ARROW = ITEMS.registerItem("ares_arrow",
-            properties -> new AresArrowItem(properties.stacksTo(32))
-    );
+            AresArrowItem::new, properties -> properties.stacksTo(32));
 
 
     public static void register(IEventBus eventBus) {

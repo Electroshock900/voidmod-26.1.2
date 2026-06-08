@@ -4,7 +4,6 @@ import com.voidkin.voidmod.VoidMod;
 import com.voidkin.voidmod.entity.custom.Cactus_Buddy;
 import com.voidkin.voidmod.entity.projectiles.AresArrow;
 import com.voidkin.voidmod.entity.projectiles.Cactus_Spine;
-import com.voidkin.voidmod.entity.projectiles.Cactus_Spine;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -26,9 +25,18 @@ public class ModEntities {
 
     //public static final Supplier<EntityType<Cactus_Buddy>> CACTUS_BUDDY = ENTITIES.registerEntityType("cactus_buddy", Cactus_Buddy::new,MobCategory.MISC);
     public static final Supplier<EntityType<Cactus_Spine>> CACTUS_SPINE =
-            ENTITIES.register("cactus_spine", () -> EntityType.Builder.of(Cactus_Spine::new,MobCategory.MISC)
-                            .noLootTable().sized(0.25f,0.25f).clientTrackingRange(6));
-            //.registerEntityType("cactus_spine", Cactus_Spine::new,MobCategory.MISC);
+            ENTITIES.register("cactus_spine",
+                    () -> EntityType.Builder.<Cactus_Spine>of(Cactus_Spine::new, MobCategory.MISC)
+                            .noLootTable()
+                            .sized(0.25f, 0.25f)
+                            .clientTrackingRange(6)
+                            .build(
+                                    ResourceKey.create(
+                                            Registries.ENTITY_TYPE,
+                                            Identifier.fromNamespaceAndPath(VoidMod.MODID, "cactus_spine")
+                                    )
+                            )
+            );
 
     public static final Supplier<EntityType<Cactus_Buddy>> CACTUS_BUDDY = ENTITIES.register("cactus_buddy",
             ()-> EntityType.Builder.of(
@@ -47,10 +55,11 @@ public class ModEntities {
                             Identifier.fromNamespaceAndPath(VoidMod.MODID, "cactus_buddy")
                     ))
     );
-    public static final Supplier<EntityType<@NotNull AresArrow>> ARES_ARROW = ENTITIES.register("ares_arrow", AresArrow::new, MobCategory.MISC)
-            .noLootTable().sized(0.25f, 0.25f);
-            //.build(ResourceKey.create(Registries.ENTITY_TYPE,Identifier.fromNamespaceAndPath(VoidMod.MODID,"ares_arrow"))
-    // ;
+    public static final Supplier<EntityType<AresArrow>> ARES_ARROW = ENTITIES.register("ares_arrow",
+            () -> EntityType.Builder.<AresArrow>of(AresArrow::new, MobCategory.MISC)
+            .noLootTable().sized(0.25f, 0.25f)
+            .build(ResourceKey.create(Registries.ENTITY_TYPE,Identifier.fromNamespaceAndPath(VoidMod.MODID,"ares_arrow")))
+    );
 
     private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> id, EntityType.Builder<T> builder) {
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(id));

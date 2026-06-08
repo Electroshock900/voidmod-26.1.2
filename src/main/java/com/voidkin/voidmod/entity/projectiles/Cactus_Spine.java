@@ -33,7 +33,7 @@ import java.util.List;
 
 public class Cactus_Spine extends AbstractArrow {
 
-    private static final EntityDataAccessor<Boolean> IN_GROUND;
+    private static final EntityDataAccessor<Boolean> IN_GROUND = SynchedEntityData.defineId(Cactus_Spine.class,EntityDataSerializers.BOOLEAN);
     boolean data = this.getEntityData().get(IN_GROUND);
 
     private ItemStack pickupItemStack;
@@ -50,7 +50,6 @@ public class Cactus_Spine extends AbstractArrow {
     }
     public Cactus_Spine(EntityType<? extends Cactus_Spine> type, LivingEntity mob, Level level, ItemStack pickupItemStack, @Nullable ItemStack firedFromWeapon) {
         super(ModEntities.CACTUS_SPINE.get(), mob, level, pickupItemStack, firedFromWeapon);
-        this.setOwner(mob);
     }
 
     public Cactus_Spine(EntityType<? extends  Cactus_Spine> type, double x, double y, double z, Level level, ItemStack pickupItemStack, @Nullable ItemStack firedFromWeapon) {
@@ -113,8 +112,5 @@ public class Cactus_Spine extends AbstractArrow {
 
     protected ItemStack getDefaultPickupItem() {
         return ModItems.CACTUS_SPINE.toStack();
-    }
-    static{
-        IN_GROUND = SynchedEntityData.defineId(AbstractArrow.class, EntityDataSerializers.BOOLEAN);
     }
 }

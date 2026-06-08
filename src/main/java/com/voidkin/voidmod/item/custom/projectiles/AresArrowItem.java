@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 
 public class AresArrowItem extends Item implements ProjectileItem {
     public AresArrowItem(Properties properties) {
-        super(new Properties().stacksTo(64));
+        super(new Properties());
     }
 
 
@@ -27,7 +27,7 @@ public class AresArrowItem extends Item implements ProjectileItem {
     @Override
     public Projectile asProjectile(Level world, Position pos, ItemStack stack, Direction direction) {
         AresArrow jeweledarrow = new AresArrow(world, pos.x(), pos.y(), pos.z(), stack.copyWithCount(1),null);
-        jeweledarrow.pickup = AbstractArrow.Pickup.ALLOWED;
+        jeweledarrow.pickup = AresArrow.Pickup.ALLOWED;
         return jeweledarrow;
     }
 
