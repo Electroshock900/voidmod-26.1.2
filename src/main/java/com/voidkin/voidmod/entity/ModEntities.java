@@ -47,7 +47,7 @@ public class ModEntities {
                             Identifier.fromNamespaceAndPath(VoidMod.MODID, "cactus_buddy")
                     ))
     );
-    public static final Supplier<EntityType<@NotNull AresArrow>> ARES_ARROW = ENTITIES.registerEntityType("ares_arrow", AresArrow::new, MobCategory.MISC)
+    public static final Supplier<EntityType<@NotNull AresArrow>> ARES_ARROW = ENTITIES.register("ares_arrow", AresArrow::new, MobCategory.MISC)
             .noLootTable().sized(0.25f, 0.25f);
             //.build(ResourceKey.create(Registries.ENTITY_TYPE,Identifier.fromNamespaceAndPath(VoidMod.MODID,"ares_arrow"))
     // ;

@@ -39,16 +39,18 @@ public class Cactus_Spine extends AbstractArrow {
     private ItemStack pickupItemStack;
     private @Nullable ItemStack firedFromWeapon;
 
-    public Cactus_Spine(EntityType<? extends AbstractArrow> type, Level level) {
+    public Cactus_Spine(EntityType<? extends Cactus_Spine> type, Level level) {
         super(type, level);
       }
 
 
     public Cactus_Spine(Level level, LivingEntity owner, ItemStack pickupItemStack, @Nullable ItemStack firedFromWeapon) {
         super(ModEntities.CACTUS_SPINE.get(), owner, level, pickupItemStack, firedFromWeapon);
+        this.setOwner(owner);
     }
     public Cactus_Spine(EntityType<? extends Cactus_Spine> type, LivingEntity mob, Level level, ItemStack pickupItemStack, @Nullable ItemStack firedFromWeapon) {
         super(ModEntities.CACTUS_SPINE.get(), mob, level, pickupItemStack, firedFromWeapon);
+        this.setOwner(mob);
     }
 
     public Cactus_Spine(EntityType<? extends  Cactus_Spine> type, double x, double y, double z, Level level, ItemStack pickupItemStack, @Nullable ItemStack firedFromWeapon) {
@@ -67,6 +69,10 @@ public class Cactus_Spine extends AbstractArrow {
 
             this.firedFromWeapon = firedFromWeapon.copy();
         }
+    }
+    public Cactus_Spine(Level level, LivingEntity shooter) {
+        this(ModEntities.CACTUS_SPINE.get(), level);
+        this.setOwner(shooter);
     }
 
 

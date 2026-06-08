@@ -16,8 +16,8 @@ import net.neoforged.neoforge.common.Tags;
 import org.jspecify.annotations.Nullable;
 
 public class AresArrow extends AbstractArrow {
-    private static final EntityDataAccessor<Boolean> IN_GROUND;
-    public AresArrow(EntityType<? extends AresArrow> type, Level level) {
+
+    public AresArrow(EntityType<AresArrow> type, Level level) {
         super(type, level);
     }
 
@@ -30,10 +30,14 @@ public class AresArrow extends AbstractArrow {
         super(ModEntities.ARES_ARROW.get(), owner, level, pickupItemStack, firedFromWeapon);
         //this.updateColor();
     }
+    public AresArrow(Level level, LivingEntity shooter) {
+        this(ModEntities.ARES_ARROW.get(), level);
+        this.setOwner(shooter);
+    }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder entityData) {
-        entityData.define(IN_GROUND, false);
+
 
     }
 
