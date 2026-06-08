@@ -1,0 +1,20 @@
+{
+  "itemGroup.voidmod": "Example Mod Tab",
+  "block.voidmod.example_block": "Example Block",
+  "item.voidmod.example_item": "Example Item",
+
+  "voidmod.configuration.title": "Void Mod Configs",
+  "voidmod.configuration.section.voidmod.common.toml": "Void Mod Configs",
+  "voidmod.configuration.section.voidmod.common.toml.title": "Void Mod Configs",
+  "voidmod.configuration.items": "Item List",
+  "voidmod.configuration.logDirtBlock": "Log Dirt Block",
+  "voidmod.configuration.magicNumberIntroduction": "Magic Number Text",
+  "voidmod.configuration.magicNumber": "Magic Number",
+  "creativetab.voidmod.void_items": "Void Items",
+  "creativetab.voidmod.void_blocks": "Void Blocks",
+
+  "item.voidmod.item1": "Item 1",
+
+  "block.voidmod.dark_shard_ore": "Dark Shard Ore",
+  "item.voidmod.metal_detector.no_valuables": "No Valuables Found!"
+}

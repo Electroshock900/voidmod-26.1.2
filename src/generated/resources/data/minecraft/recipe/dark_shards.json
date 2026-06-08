@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "voidmod:dark_shards",
+  "ingredients": [
+    "voidmod:dark_shard_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "voidmod:dark_shards"
+  }
+}

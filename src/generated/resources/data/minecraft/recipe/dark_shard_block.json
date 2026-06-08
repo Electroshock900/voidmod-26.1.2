@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "voidmod:dark_shard_block",
+  "key": {
+    "#": "voidmod:dark_shards"
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "id": "voidmod:dark_shard_block"
+  }
+}
